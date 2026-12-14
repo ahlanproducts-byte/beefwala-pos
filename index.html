@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Beefwala POS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#E25324">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="brand" src="assets/logo/beefwala-logo-white.svg" alt="Beefwala">
+    <div class="who" id="who"></div>
+    <nav class="nav" id="nav" hidden></nav>
+    <div class="status">
+      <span class="dot" id="netDot"></span><span id="netText"></span>
+      <button class="pill" id="pendingPill" hidden></button>
+      <button class="pill bad" id="failedPill" hidden></button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div class="toast" id="toast" hidden></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
