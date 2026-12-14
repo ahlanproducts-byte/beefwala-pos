@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app on the device so it opens with no internet.
 // Bump VERSION whenever any app file changes so devices fetch the new files.
-const VERSION = 'bw-v1.0.0';
+const VERSION = 'bw-v1.0.1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/db.js', 'js/api.js', 'js/state.js', 'js/util.js', 'js/calc.js', 'js/billno.js', 'js/sync.js', 'js/ui.js',
