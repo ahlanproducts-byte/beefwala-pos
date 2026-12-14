@@ -21,7 +21,8 @@ export const MODES = [
 
 export async function getSettings() {
   const s = (await meta.get('printer')) || {};
-  return { mode: s.mode || 'browser-58', kotMode: s.kotMode || 'none', copies: s.copies || 1, header: s.header || {} };
+  return { mode: s.mode || 'browser-58', kotMode: s.kotMode || 'none', copies: s.copies || 1, header: s.header || {},
+           widthMm: s.widthMm || '', leftMm: s.leftMm || '' };
 }
 export const saveSettings = (s) => meta.set('printer', s);
 
@@ -75,12 +76,17 @@ function printHtml(html) {
   });
 }
 
-function printImage(canvas, mm) {
+async function printImage(canvas, mm) {
+  // Printable width differs by printer driver (an 80 mm roll prints about 64–72 mm), so the
+  // receipt width and left gap can be tuned per device in the Device screen.
+  const st = await getSettings();
+  const width = Number(st.widthMm) || (mm === 80 ? 64 : 46);
+  const left = Number(st.leftMm) || 0;
   const src = canvas.toDataURL('image/png');
   return printHtml(`<!doctype html><html><head><style>
-    @page { size: ${mm}mm auto; margin: 0; }
+    @page { margin: 0; }
     html, body { margin: 0; padding: 0; }
-    img { width: ${mm === 80 ? 72 : 48}mm; display: block; margin: 0 auto; image-rendering: pixelated; }
+    img { width: ${width}mm; display: block; margin: 0 0 0 ${left}mm; image-rendering: pixelated; }
   </style></head><body><img src="${src}"></body></html>`);
 }
 

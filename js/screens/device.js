@@ -12,7 +12,9 @@ export async function showDevice(box) {
   const st = await getSettings();
   const mode = select(MODES.map((m) => [m.id, m.label]), st.mode);
   const kot = select(KOT_MODES.map((m) => [m.id, m.label]), st.kotMode);
-  const save = async () => { await saveSettings({ mode: mode.value, kotMode: kot.value, header: st.header }); toast('সেভ হয়েছে'); };
+  const widthIn = el('input', { type: 'number', min: 30, max: 80, step: 1, value: st.widthMm, placeholder: 'স্বয়ংক্রিয় (৮০ মিমি রোলে ৬৪, ৫৮ মিমিতে ৪৬)', id: 'widthMm' });
+  const leftIn = el('input', { type: 'number', min: 0, max: 20, step: 1, value: st.leftMm, placeholder: '০', id: 'leftMm' });
+  const save = async () => { await saveSettings({ mode: mode.value, kotMode: kot.value, header: st.header, widthMm: widthIn.value, leftMm: leftIn.value }); toast('সেভ হয়েছে'); };
   const connect = async (which) => {
     await save();
     const m = which === 'kot' && kot.value !== 'same' ? kot.value : mode.value;
@@ -45,6 +47,8 @@ export async function showDevice(box) {
     el('div', { class: 'card' }, el('h3', {}, 'প্রিন্টার (এই ডিভাইস)'),
       field('রিসিট', mode, 'Rongta ৫৮ মিমি: Windows-এ "ব্লুটুথ COM পোর্ট", Android-এ "RawBT অ্যাপ"। HP Laser 1008w: "A4"।'),
       field('KOT (কিচেন টিকেট)', kot),
+      field('রিসিটের প্রস্থ (মিমি) — ব্রাউজার প্রিন্টে', widthIn, 'ডানে লেখা কেটে গেলে কমান (যেমন ৬০), ফাঁকা থাকলে বাড়ান'),
+      field('বাম দিকে ফাঁকা (মিমি)', leftIn, 'বাম দিকে কাটলে ২–৪ দিন'),
       el('div', { class: 'row-btns' }, el('button', { class: 'btn', onclick: save }, 'সেভ'), el('button', { class: 'btn secondary', onclick: () => connect('receipt') }, 'রিসিট প্রিন্টার যুক্ত করুন'),
         el('button', { class: 'btn secondary', onclick: () => connect('kot') }, 'KOT প্রিন্টার যুক্ত করুন')),
       el('div', { class: 'row-btns' }, el('button', { class: 'btn secondary', onclick: testPrint }, 'টেস্ট রিসিট'), el('button', { class: 'btn secondary', onclick: testKot }, 'টেস্ট KOT'))),
